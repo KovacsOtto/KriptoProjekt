@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jelszóerősség-elemző és kriptográfiai bemutatóprojekt.">
+  <title>SecureLab </title>
+  <link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+  <script defer
+        src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="SecureLab főoldal">
+      <span class="brand-icon">◈</span>
+      <span>Secure<span class="brand-accent">Lab</span></span>
+    </a>
+    <nav>
+      <a href="#analyzer">Elemző</a>
+      <a href="#crypto">Kriptográfia</a>
+      <a href="#benchmark">Benchmarklabor</a>
+      <a href="#about">A projektről</a>
+    </nav>
+    <span class="privacy-pill"><span></span> Helyi feldolgozás</span>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> INTERAKTÍV BIZTONSÁGI ESZKÖZ</div>
+        <h1>A jelszavad.<br><span>A te védelmed.</span></h1>
+        <p>Fedezd fel, mennyire erős egy jelszó, és ismerd meg a kriptográfia működését egy biztonságos, oktatási célú laborban.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#analyzer">Jelszó elemzése <span>↗</span></a>
+          <a class="button button-quiet" href="#crypto">Kriptográfiai labor</a>
+        </div>
+        <div class="hero-note"><span class="shield">✓</span> A tesztadatokat a helyi Python-szerver dolgozza fel.</div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-lock"><div class="lock-shackle"></div><div class="lock-body"><span>✦</span></div></div>
+        <div class="float-card float-card-top"><span class="mini-check">✓</span><span><b>Védelem aktív</b><small>Helyi elemzés</small></span></div>
+        <div class="float-card float-card-bottom"><span class="mini-bars">▂▅▇</span><span><b>Biztonsági szint</b><small>Elemezhető azonnal</small></span></div>
+      </div>
+    </section>
+
+    <section class="section" id="analyzer">
+      <div class="section-heading">
+        <div><div class="eyebrow">01 / JELSZÓ ELEMZÉSE</div><h2>Biztonsági ellenőrzés</h2></div>
+        <p>Használj kitalált tesztjelszót, ne valódi fiókhoz tartozót.</p>
+      </div>
+      <div class="analyzer-grid">
+        <div class="panel input-panel">
+          <label for="passwordInput">Tesztjelszó</label>
+          <div class="password-wrap">
+            <input id="passwordInput" type="password" placeholder="Írj be egy tesztjelszót…" autocomplete="off" spellcheck="false">
+            <button id="togglePassword" class="icon-button" type="button" aria-label="Jelszó megjelenítése">◉</button>
+          </div>
+          <div class="input-hint"><span class="tiny-shield">◆</span> A tesztjelszót a helyi Flask-backend elemzi.</div>
+          <div class="strength-header"><span>Jelszóerősség</span><strong id="strengthLabel">Még nincs elemzés</strong></div>
+          <div class="strength-track"><div id="strengthBar" class="strength-bar"></div></div>
+          <div class="score-row"><span>Biztonsági pontszám</span><strong><span id="scoreValue">—</span><small> / 8</small></strong></div>
+          <div class="checks" id="checks">
+            <div class="check-row"><span class="check-icon">•</span><span>Legalább 12 karakter</span><span class="check-state">Várakozás</span></div>
+            <div class="check-row"><span class="check-icon">•</span><span>Kis- és nagybetűk</span><span class="check-state">Várakozás</span></div>
+            <div class="check-row"><span class="check-icon">•</span><span>Számok és szimbólumok</span><span class="check-state">Várakozás</span></div>
+            <div class="check-row"><span class="check-icon">•</span><span>Nincs egyszerű minta</span><span class="check-state">Várakozás</span></div>
+          </div>
+          <button id="analyzeButton" class="button button-primary full-button" type="button">Jelszó elemzése <span>→</span></button>
+          <button id="sampleButton" class="text-button" type="button">Erős tesztjelszó betöltése</button>
+        </div>
+        <div class="panel results-panel">
+          <div class="panel-title-row"><div><div class="eyebrow">ELEMZÉSI JELENTÉS</div><h3>Részletes eredmény</h3></div><span class="live-tag"><span></span> KÉSZ</span></div>
+          <div id="resultIntro" class="result-intro">Az elemzés eredménye itt jelenik meg. Add meg a tesztjelszót, majd indítsd el az ellenőrzést.</div>
+          <div id="feedbackList" class="feedback-list"></div>
+          <div class="estimate-card">
+            <div class="estimate-icon">◷</div>
+            <div class="estimate-content"><span>Elméleti teljes keresési idő</span><strong id="crackTime">—</strong><small id="crackDetails">Az elemzés után jelenik meg.</small></div>
+          </div>
+          <p class="fine-print">A feltörési idő csak matematikai szemléltetés. A valóságban a jelszóminták, a támadás módja, a hardver és a tárolás védelme is számít.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section crypto-section" id="crypto">
+      <div class="section-heading">
+        <div><div class="eyebrow">02 / KRIPTOGRÁFIAI LABOR</div><h2>Hash vagy jelszóvédelem?</h2></div>
+        <p>Próbáld ki a két módszert ugyanazon a tesztszövegen.</p>
+      </div>
+      <div class="crypto-grid">
+        <article class="panel crypto-card">
+          <div class="crypto-card-top"><span class="crypto-symbol sha">#</span><span class="tag">GYORS HASH</span></div>
+          <h3>SHA-256</h3>
+          <p>Általános célú, gyors hashfüggvény. Önmagában nem ajánlott jelszavak tárolására.</p>
+          <label for="shaInput">Tesztelhető szöveg</label>
+          <input id="shaInput" class="text-input" type="text" value="Pelda!Kavics_7392" autocomplete="off">
+          <button id="shaButton" class="button button-secondary full-button" type="button">SHA-256 hash készítése</button>
+          <div class="hash-label">HASH EREDMÉNY</div>
+          <div id="shaOutput" class="hash-output">A hash itt jelenik meg.</div>
+          <button id="copySha" class="text-button" type="button">Hash másolása</button>
+        </article>
+        <article class="panel crypto-card">
+          <div class="crypto-card-top"><span class="crypto-symbol argon">⌘</span><span class="tag tag-green">JELSZÓTÁROLÁSRA</span></div>
+          <h3>Argon2id</h3>
+          <p>Memóriaigényes jelszóhash-algoritmus, amely véletlen saltot használ, és megnehezíti a tömeges próbálkozásokat.</p>
+          <label for="argonInput">Tesztjelszó</label>
+          <input id="argonInput" class="text-input" type="password" value="Pelda!Kavics_7392" autocomplete="off">
+          <button id="argonButton" class="button button-primary full-button" type="button">Argon2id hash készítése</button>
+          <div class="hash-label">HASH EREDMÉNY</div>
+          <div id="argonOutput" class="hash-output">A hash itt jelenik meg.</div>
+          <div class="verify-row"><input id="verifyInput" class="text-input" type="password" placeholder="Jelszó ellenőrzése…" autocomplete="off"><button id="verifyButton" class="button button-secondary" type="button">Ellenőrzés</button></div>
+          <div id="argonStatus" class="status-message" role="status">A bemutatóhoz internetkapcsolat szükséges.</div>
+          <p class="fine-print">A böngészős Argon2-könyvtár CDN-ről töltődik be. A jelszó nem kerül saját szerverre, de a könyvtár letöltéséhez internet kell.</p>
+        </article>
+      </div>
+      <div class="comparison panel">
+        <div><span class="comparison-dot dot-purple"></span><strong>SHA-256</strong><p>Gyors, általános célú hash.</p></div>
+        <div><span class="comparison-dot dot-green"></span><strong>Argon2id</strong><p>Jelszótárolásra tervezett, állítható memória- és számításigénnyel.</p></div>
+        <div><span class="comparison-dot dot-blue"></span><strong>Salt</strong><p>Egyedi véletlen érték, amelyet a jelszóhash részeként kezelünk.</p></div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="section-heading"><div><div class="eyebrow">03 / A PROJEKTRŐL</div><h2>Mit vizsgál a labor?</h2></div></div>
+      <div class="about-grid">
+        <div class="about-item"><span>01</span><div><h3>Hossz és változatosság</h3><p>Karakterhossz, kis- és nagybetűk, számok és speciális karakterek.</p></div></div>
+        <div class="about-item"><span>02</span><div><h3>Kiszámítható minták</h3><p>Gyakori jelszavak, ismétlődő karakterek és egyszerű sorozatok felismerése.</p></div></div>
+        <div class="about-item"><span>03</span><div><h3>Elméleti becslés</h3><p>A lehetséges kombinációk számának szemléltetése feltételezett próbálkozási sebességekkel.</p></div></div>
+        <div class="about-item"><span>04</span><div><h3>Kriptográfia</h3><p>A gyors SHA-256 hash és a jelszavak tárolására alkalmasabb Argon2id összehasonlítása.</p></div></div>
+      </div>
+      <div class="sources"><strong>Felhasznált szakirodalom</strong><a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP – Password Storage Cheat Sheet ↗</a><a href="https://dropbox.tech/security/zxcvbn-realistic-password-strength-estimation" target="_blank" rel="noopener noreferrer">Dropbox – Realistic Password Strength Estimation ↗</a><a href="https://github.com/dropbox/zxcvbn" target="_blank" rel="noopener noreferrer">zxcvbn – GitHub ↗</a></div>
+    </section>
+
+
+
+
+    <section class="benchmark-section" id="benchmark">
+      <h2>Argon2id Benchmarklabor</h2>
+      <p>
+        Mérd meg a hash-generálás idejét különböző
+        memória- és számítási paraméterek mellett.
+      </p>
+
+      <div class="benchmark-controls">
+        <label for="benchMemory">Memória (MiB)</label>
+        <select id="benchMemory">
+          <option value="8192">8 MiB</option>
+          <option value="16384">16 MiB</option>
+          <option value="32768">32 MiB</option>
+          <option value="65536">64 MiB</option>
+          <option value="131072">128 MiB</option>
+          <option value="262144">256 MiB</option>
+        </select>
+
+        <label for="benchTime">Iterációk száma</label>
+        <select id="benchTime">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3" selected>3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+
+        <label for="benchParallelism">Párhuzamosság</label>
+        <select id="benchParallelism">
+          <option value="1">1</option>
+          <option value="2" selected>2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+        </select>
+
+        <label for="benchRuns">Mérések száma</label>
+        <select id="benchRuns">
+          <option value="3">3</option>
+          <option value="5" selected>5</option>
+          <option value="10">10</option>
+        </select>
+
+        <button id="benchButton" type="button">
+          Mérés indítása
+        </button>
+      </div>
+
+      <p id="benchStatus" role="status" aria-live="polite"></p>
+
+      <div id="benchResults" hidden>
+        <h3>Mérési eredmények</h3>
+        <p>Átlag: <strong id="benchMean">–</strong> ms</p>
+        <p>Medián: <strong id="benchMedian">–</strong> ms</p>
+        <p>Minimum: <strong id="benchMin">–</strong> ms</p>
+        <p>Maximum: <strong id="benchMax">–</strong> ms</p>
+        <p>Szórás: <strong id="benchStd">–</strong> ms</p>
+
+        <h3>Egyedi futások</h3>
+        <ol id="benchMeasurements"></ol>
+
+        <h3>Mérési környezet</h3>
+        <pre id="benchEnvironment"></pre>
+
+        <button id="benchCsvButton" type="button">
+          Eredmények exportálása CSV-be
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer><a class="brand footer-brand" href="#home"><span class="brand-icon">◈</span><span>Secure<span class="brand-accent">Lab</span></span></a><span>Oktatási projekt · Jelszóbiztonság és kriptográfia</span><a href="#home">Vissza a tetejére ↑</a></footer>
+</body>
+</html>
